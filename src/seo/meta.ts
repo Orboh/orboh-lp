@@ -26,10 +26,10 @@ export type PageMeta = {
 };
 
 const EN_HOME_DESCRIPTION =
-  'Orboh builds robots that take on heavy, hard work. Our focus is sorting industrial waste; we have also put robots to work in construction and agriculture. Our engineers go on-site and implement robots for the job, as a service.';
+  'Orboh replaces the heavy work left to human hands on sites where the materials and footing change every day. Our focus is sorting industrial waste; we have also put robots to work in construction and agriculture.';
 
 const JA_HOME_DESCRIPTION =
-  'Orbohは、労働負荷の高い現場の仕事をロボットで助ける会社です。いま最も力を入れているのは産業廃棄物の選別。建設・農業の現場でも、エンジニアが現場に入り込んでロボットを実装しています。';
+  'Orbohは、扱う物や足場が毎日変わる現場で、人の手に残ってきた重労働をロボットに置き換える会社です。いま最も力を入れているのは産業廃棄物の選別。建設・農業の現場でもロボットを動かしてきました。';
 
 /** Route path (locale-free, '' = home) -> meta, per locale. */
 export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {

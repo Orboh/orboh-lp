@@ -165,9 +165,9 @@ function JaArticle() {
           title="関連"
           items={[
             {
-              label: 'Orbohのヒューマノイド実装（FDE）',
+              label: 'Orbohのヒューマノイドの現場実装',
               to: l('/'),
-              note: 'エンジニアが現場に入り、ヒューマノイドを実装するまでの進め方',
+              note: '現場の作業をロボットに置き換えるまでの進め方',
             },
             {
               label: '深圳のロボット産業はいまどうなっているか',
@@ -331,9 +331,9 @@ function EnArticle() {
           title="Related"
           items={[
             {
-              label: 'Orboh as a humanoid FDE',
+              label: 'Orboh: humanoids deployed on site',
               to: l('/'),
-              note: 'How our engineers take a site from task to working robot',
+              note: 'How we take a site from task to working robot',
             },
             {
               label: 'The full technical report on the okra project',
