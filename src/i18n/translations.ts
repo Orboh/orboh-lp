@@ -11,7 +11,7 @@ export const translations = {
       eyebrow: 'ROBOTS FOR HEAVY WORK',
       title: 'Leave the heavy work to robots.',
       subtitle:
-        'Orboh builds robots that take on the heaviest work on the site. Our focus today is sorting industrial waste. We have also put robots to work in construction and agriculture — our engineers go on-site and implement them for the job.',
+        'Orboh builds robots that take on the heaviest work on the site. Our focus today is sorting industrial waste. We have also put robots to work in construction and agriculture.',
       primaryCta: 'Talk to us about your site',
       scroll: 'Scroll',
       scrollAria: 'Scroll to next section',
@@ -44,25 +44,25 @@ export const translations = {
       button: 'See the field trial service',
     },
     howWeWork: {
-      eyebrow: 'HOW WE WORK — THE FDE MODEL',
+      eyebrow: 'HOW WE WORK',
       trialLead: 'Start with a short trial on your site, by full-body teleoperation. The service page sets out the price and how it works.',
       trialButton: 'See the field trial service',
-      title: 'Engineers embed.\nRobots deliver.',
+      title: 'Your site as it is.\nRobots at work.',
       subtitle:
-        'FDE (Forward Deployed Engineer) is the model that made complex software work inside real organizations. We bring it to humanoid robots.',
+        'Conventional automation assumes a fixed line and a large capital outlay, so it cannot enter sites where the materials and footing change every day. Orboh robots walk in to where the objects are, with no installation work, and learn from a few dozen demonstrations taken on site how to tell items apart and grasp them, using vision-based AI models.',
       steps: [
         {
           number: '01',
-          title: 'Embed on-site',
+          title: 'Enter the site as it is',
           description:
-            'Our engineers work inside your site and your workflow, mapping tasks, constraints, and safety requirements where they actually happen. The people who build and the people who talk to you are the same.',
+            'The robot walks in to where the objects are and takes on work that does not fit on a line. No installation work is needed.',
           imageAlt: 'Orboh engineers and a humanoid robot in an okra field',
         },
         {
           number: '02',
-          title: 'Narrow the task, implement',
+          title: 'Learn from demonstrations',
           description:
-            'We fix the workflow and finish the humanoid for that specific task — collecting demonstrations by teleoperation and training motor skills with imitation learning (ACT), iterating on the floor until the work is done reliably.',
+            'From a few dozen demonstrations taken on site, vision-based AI models learn how to tell items apart and how to grasp them. We iterate on the floor until the work is done reliably.',
           imageAlt: 'Data-collection gripper set up for a harvesting task',
         },
         {
@@ -190,7 +190,7 @@ export const translations = {
     },
     cta: {
       title: 'Is there heavy work on your site a robot could take on?',
-      subtitle: 'Industrial waste, construction, agriculture — tell us about the work that is hardest to staff. Our engineers come to the site and work out which tasks a robot can take over.',
+      subtitle: 'Industrial waste, construction, agriculture — tell us about the work that is hardest to staff. We visit the site and work out with you which tasks a robot can take over.',
     },
     contact: {
       eyebrow: 'COMMUNITY & CONTACT',
@@ -338,7 +338,7 @@ export const translations = {
       aboutBody: [
         'A humanoid hackathon is an event where teams build a working application on a real humanoid robot within a fixed time window. What separates it from an ordinary software hackathon is the requirement to finish on hardware: a result that only runs in simulation does not count.',
         'At Humanoid Hack each team is allocated a Unitree G1 and builds over a single weekend. The approach is up to the team — teleoperation, VLA (Vision-Language-Action) policies, motion control, or any combination. Judging asks more than whether the robot moved: teams have to argue why this particular job belongs to a humanoid at all.',
-        'A humanoid costs millions of yen per unit, so it is not hardware an individual developer can experiment on. Orboh runs this series as a forward deployed engineering company: the point is to open up hands-on time with real humanoids to the developers who would otherwise never get near one. Entry is free.',
+        'A humanoid costs millions of yen per unit, so it is not hardware an individual developer can experiment on. Orboh deploys humanoids on real sites and runs this series to open up hands-on time with real humanoids to the developers who would otherwise never get near one. Entry is free.',
       ],
       faqLabel: 'FAQ',
       faqTitle: 'Frequently asked questions',
@@ -456,7 +456,7 @@ export const translations = {
       backHome: 'Back to home',
     },
     footer: {
-      tagline: 'FORWARD DEPLOYED ENGINEERS FOR HUMANOID ROBOTS.',
+      tagline: 'LEAVE THE HEAVY WORK TO ROBOTS.',
       columns: {
         products: {
           title: 'Products',
@@ -489,7 +489,7 @@ export const translations = {
       eyebrow: 'ROBOTS FOR HEAVY WORK',
       title: '重労働は、ロボットに任せる。',
       subtitle:
-        'Orbohは、労働負荷の高い現場の仕事をロボットで助ける会社です。いま最も力を入れているのは、産業廃棄物の選別です。建設や農業の現場でも、エンジニアが現場に入り込んでロボットを実装してきました。',
+        'Orbohは、労働負荷の高い現場の仕事をロボットで助ける会社です。いま最も力を入れているのは、産業廃棄物の選別です。建設や農業の現場でも、ロボットを実際の作業で動かしてきました。',
       primaryCta: '現場の作業を相談する',
       scroll: 'Scroll',
       scrollAria: '次のセクションへスクロール',
@@ -522,25 +522,25 @@ export const translations = {
       button: '現場実証サービスを見る',
     },
     howWeWork: {
-      eyebrow: 'HOW WE WORK — THE FDE MODEL',
+      eyebrow: 'HOW WE WORK',
       trialLead: 'まずはあなたの現場で、全身テレオペによる短い実証から。料金と進め方をまとめています。',
       trialButton: '現場実証サービスを見る',
-      title: 'エンジニアが入り込み、\nロボットが働く。',
+      title: '今の現場のまま、\nロボットが働く。',
       subtitle:
-        'FDE（Forward Deployed Engineer）は、エンジニアが顧客の中に入り込んで実装をやり切ることで、複雑なソフトウェアを現実の組織で動かしてきたモデルです。私たちはこのモデルをヒューマノイドに持ち込みます。',
+        'ラインと設備投資を前提にした従来の自動化は、扱う物も足場も毎日変わる現場には入れません。Orbohのロボットは、設置工事なしで物のある場所まで歩いて入り、現場で取った数十回の手本から、視覚ベースのAIモデルで見分け方と掴み方を学びます。',
       steps: [
         {
           number: '01',
-          title: '現場に入り込む',
+          title: '今の現場のまま入る',
           description:
-            'エンジニアがお客様の現場と業務フローの中で働き、タスク・制約・安全要件をその場で把握します。つくる人と話す人が同じだから、ご要望をその場で形にできます。',
+            'ロボットが物のある場所まで歩いて入り、ラインに乗らない作業を行います。設置工事は要りません。',
           imageAlt: 'オクラ圃場に入るOrbohのエンジニアとヒューマノイドロボット',
         },
         {
           number: '02',
-          title: 'タスクを絞り、実装する',
+          title: '手本で学ぶ',
           description:
-            'ワークフローを固定し、テレオペレーションでのデータ収集と模倣学習（ACT）で、その現場のそのタスク向けにヒューマノイドを仕上げます。確実に動くまで、現場で反復します。',
+            '現場で取った数十回の手本から、視覚ベースのAIモデルで品目の見分け方と掴み方を学びます。確実に動くまで、現場で反復します。',
           imageAlt: '収穫タスク向けのデータ収集グリッパのセットアップ',
         },
         {
@@ -668,7 +668,7 @@ export const translations = {
     },
     cta: {
       title: 'その重労働、ロボットに任せられるか一緒に確かめませんか。',
-      subtitle: '産業廃棄物・建設・農業など、人が集まらない重い作業についてご相談ください。エンジニアが現場を見て、ロボットで担える作業を切り出します。',
+      subtitle: '産業廃棄物・建設・農業など、人が集まらない重い作業についてご相談ください。現場を拝見し、ロボットに任せられる作業を一緒に切り出します。',
     },
     contact: {
       eyebrow: 'COMMUNITY & CONTACT',
@@ -816,7 +816,7 @@ export const translations = {
       aboutBody: [
         'ヒューマノイドハッカソンとは、人型ロボットの実機を使って、限られた時間でアプリケーションを開発し、その成果を競うイベントです。シミュレーションだけで完結させず、実機の上で動かしきることを条件にしている点が、通常のソフトウェアハッカソンとの大きな違いです。',
         'Humanoid Hack では Unitree G1 の実機を各チームに割り当て、週末の2日間で開発します。テレオペレーション、VLA（Vision-Language-Action）、モーションコントロールなど、アプローチは各チームが選びます。審査では動いたかどうかだけでなく、「なぜその作業をヒューマノイドにやらせるのか」という実装先の妥当性まで問います。',
-        'ヒューマノイドの実機は1台あたり数百万円で、個人が試行錯誤に使える機材ではありません。Orboh は現場にヒューマノイドを実装する FDE（Forward Deployed Engineer）として、実機に触れる時間を開発者に開くことを目的にこのシリーズを運営しています。参加費は無料です。',
+        'ヒューマノイドの実機は1台あたり数百万円で、個人が試行錯誤に使える機材ではありません。Orboh は現場にヒューマノイドを実装する会社として、実機に触れる時間を開発者に開くことを目的にこのシリーズを運営しています。参加費は無料です。',
       ],
       faqLabel: 'FAQ',
       faqTitle: 'よくある質問',
@@ -934,7 +934,7 @@ export const translations = {
       backHome: 'ホームに戻る',
     },
     footer: {
-      tagline: 'ヒューマノイド版FDE（Forward Deployed Engineer）カンパニー。',
+      tagline: '重労働は、ロボットに任せる。',
       columns: {
         products: {
           title: 'サービス',

@@ -175,9 +175,9 @@ export function ShenzhenRoboticsPage() {
           title="関連"
           items={[
             {
-              label: 'Orbohのヒューマノイド実装（FDE）',
+              label: 'Orbohのヒューマノイドの現場実装',
               to: l('/'),
-              note: 'エンジニアが現場に入り、ヒューマノイドを実装するまでの進め方',
+              note: '現場の作業をロボットに置き換えるまでの進め方',
             },
             {
               label: 'Humanoid Hack',
