@@ -27,11 +27,7 @@ const CALENDAR_EMBED_URL = 'https://lu.ma/embed/calendar/cal-JmAbxMIliBGO4XB/eve
 const NEXT_EDITION_URL = 'https://luma.com/929bbo10';
 
 // Where each upcoming edition sends people (index-aligned with upcomingItems)
-const UPCOMING_URLS = [
-  'https://prtimes.jp/main/html/rd/p/000002219.000026157.html',
-  'https://luma.com/929bbo10',
-  'https://luma.com/wbrzxhmc',
-];
+const UPCOMING_URLS = ['https://luma.com/929bbo10'];
 
 // Event pages per edition (index-aligned with translations.humanoidHack.editions)
 const EDITION_URLS = ['https://luma.com/rqy67zpa', 'https://luma.com/m8k94z4o'];
