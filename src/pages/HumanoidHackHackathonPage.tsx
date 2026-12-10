@@ -18,7 +18,7 @@ type Row = { time: string; cols: string[] };
 
 // Everything below follows the Luma event page; change both together.
 const scheduleDay1: Row[] = [
-  { time: '10:00', cols: ['チェックイン & コーヒー', 'Check-in & coffee'] },
+  { time: '10:00', cols: ['チェックイン', 'Check-in'] },
   { time: '11:00', cols: ['開会式 & ルール説明', 'Opening & rules'] },
   { time: '12:00', cols: ['開発スタート', 'Hacking begins'] },
   { time: '12:30', cols: ['昼食（提供）', 'Lunch (provided)'] },
@@ -31,10 +31,11 @@ const scheduleDay2: Row[] = [
   { time: '09:00', cols: ['開発再開', 'Hacking resumes'] },
   { time: '12:00', cols: ['昼食（提供）', 'Lunch (provided)'] },
   { time: '14:00', cols: ['開発終了 / 見学者入場（観覧チケット必要）', 'Development ends / viewers enter (viewer ticket required)'] },
-  { time: '15:00', cols: ['デモ発表（6チーム、各約7分）', 'Demos (6 teams, about 7 min each)'] },
-  { time: '16:00', cols: ['審査', 'Judging'] },
-  { time: '16:45', cols: ['結果発表 & 授賞式', 'Results & awards'] },
-  { time: '17:30', cols: ['懇親会（軽食 & ドリンク）', 'Networking (food & drinks)'] },
+  { time: '15:00', cols: ['審査員のご紹介', 'Judges introduced'] },
+  { time: '15:05', cols: ['デモ発表（6チーム、各約7分）', 'Demos (6 teams, about 7 min each)'] },
+  { time: '16:15', cols: ['審査', 'Judging'] },
+  { time: '17:00', cols: ['結果発表 & 授賞式', 'Results & awards'] },
+  { time: '17:30', cols: ['交流の時間（飲食の提供はありません）', 'Networking (no food or drinks provided)'] },
   { time: '18:30', cols: ['閉会', 'Close'] },
 ];
 
@@ -132,8 +133,8 @@ export function HumanoidHackHackathonPage() {
           {[
             T('Luma で個別に登録します。', 'Register individually on Luma.'),
             T('Discord の #hht-3-team-up でチームを組みます。', 'Form a team in #hht-3-team-up on Discord.'),
-            T('チームとして応募します（締切：12月6日（日）23:59）。チーム応募フォームは、お題の確定後に Luma のイベントページでご案内します。', 'Apply as a team by December 6 (Sun) 23:59 JST. The team application form opens on the Luma event page once the challenge is announced.'),
-            T('結果発表は12月7日（月）。選出チームにはハッカーチケットをお送りします。', 'Results on December 7 (Mon). Selected teams receive Hacker tickets.'),
+            T('チームとして応募します（締切：12月13日（日）23:59）。チーム応募フォームは Luma のイベントページにあります。', 'Apply as a team by December 13 (Sun) 23:59 JST, using the team application form linked on the Luma event page.'),
+            T('結果発表は12月14日（月）。選出チームにはハッカーチケットをお送りします。', 'Results on December 14 (Mon). Selected teams receive Hacker tickets.'),
           ].map((s, i) => (
             <li key={s} className="grid grid-cols-[auto_1fr] gap-4 py-3 border-b border-hairline text-sm text-muted">
               <span className="type-label text-accent">{String(i + 1).padStart(2, '0')}</span>{s}

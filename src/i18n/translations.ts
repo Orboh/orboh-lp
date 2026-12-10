@@ -264,24 +264,10 @@ export const translations = {
       upcomingItemsLabel: 'Scheduled editions',
       upcomingItems: [
         {
-          name: 'Humanoid Hack Showcase',
-          dates: 'November 11, 2026',
-          venue: 'NexTech Week 2026 Autumn, Makuhari Messe, Chiba',
-          entry: 'Five teams from across the series demo on real humanoids · audience award',
-          cta: 'Read the press release',
-        },
-        {
           name: 'Humanoid Hack Tokyo 3',
           dates: 'December 19 – 20, 2026',
           venue: 'GMO Humanoid Lab, Shibuya, Tokyo',
-          entry: 'Free · 6 teams / 30 hackers · theme: logistics · team applications close December 6',
-          cta: 'View event page',
-        },
-        {
-          name: 'Humanoid Hack Countdown',
-          dates: 'December 31, 2026 – January 1, 2027',
-          venue: 'Tokyo (venue to be announced)',
-          entry: "A New Year's Eve hardware hackathon on Orboh's first in-house humanoid · details to be announced",
+          entry: 'Free · 6 teams / 30 hackers · theme: logistics · team applications close December 13',
           cta: 'View event page',
         },
       ],
@@ -742,24 +728,10 @@ export const translations = {
       upcomingItemsLabel: '予定されている回',
       upcomingItems: [
         {
-          name: 'Humanoid Hack Showcase',
-          dates: '2026年11月11日（水）',
-          venue: 'NexTech Week 2026【秋】（千葉・幕張メッセ）',
-          entry: 'シリーズ各回から選ばれた5チームが実機デモ ・ オーディエンス賞',
-          cta: 'プレスリリースを見る',
-        },
-        {
           name: 'Humanoid Hack Tokyo 3',
           dates: '2026年12月19日（土）〜20日（日）',
           venue: 'GMO ヒューマノイド・ラボ（東京・渋谷）',
-          entry: '参加費無料 ・ 6チーム30名 ・ テーマは物流 ・ チーム応募締切 12月6日',
-          cta: 'イベントページを見る',
-        },
-        {
-          name: 'Humanoid Hack Countdown 年越しハッカソン',
-          dates: '2026年12月31日（木）〜2027年1月1日（金・祝）',
-          venue: '東京（会場は調整中）',
-          entry: 'Orboh 自社開発ヒューマノイド初号機を使うハードウェアハッカソン ・ 詳細は確定次第公開',
+          entry: '参加費無料 ・ 6チーム30名 ・ テーマは物流 ・ チーム応募締切 12月13日',
           cta: 'イベントページを見る',
         },
       ],
