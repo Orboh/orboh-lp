@@ -1,28 +1,26 @@
-import { useLocale } from '@/contexts/LocaleContext';
+import { Link } from 'react-router-dom';
+import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations } from '@/i18n/translations';
-import { DEMO_VIDEO_SECTION_ID } from './DemoVideo';
+import { WAITLIST_URL, WASTE_HERO_IMAGE, WASTE_WHY_SECTION_ID } from './IndustrialWaste';
 import {
+  ArrowOut,
   ArrowRight,
-  DiscordMark,
   btnSolidOnDark,
   btnOutlineOnDark,
   sectionPad,
   sectionInner,
 } from './ui';
 
-const DISCORD_URL = 'https://discord.gg/QHbmfRush2';
-const CONTACT_FORM_URL = 'https://tally.so/r/2EzoQg';
-
-import heroTeleopWebp from '@/assets/hero/vr_teleop_workshop.webp';
 
 export const HERO_SECTION_ID = 'hero-section';
 
 export function HeroSection() {
   const { locale } = useLocale();
   const t = translations[locale].hero;
+  const l = useLocaleHref();
 
   const scrollToNextSection = () => {
-    const next = document.getElementById(DEMO_VIDEO_SECTION_ID);
+    const next = document.getElementById(WASTE_WHY_SECTION_ID);
     next?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -34,7 +32,7 @@ export function HeroSection() {
       {/* Full-bleed, uncropped, no frame — the photograph is the only rich
           object in the band. */}
       <img
-        src={heroTeleopWebp}
+        src={WASTE_HERO_IMAGE}
         alt=""
         aria-hidden
         className="absolute inset-0 w-full h-full object-cover object-center"
@@ -58,31 +56,24 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <a
-              href={CONTACT_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={btnSolidOnDark}
-            >
+            <Link to={l('/industrial-waste')} className={btnSolidOnDark}>
               {t.primaryCta}
               <ArrowRight />
-            </a>
-            {/* Neutral, not Discord blurple: the system allows a single
-                chromatic hue and it is spent on the accent, not on a logo. */}
+            </Link>
             <a
-              href={DISCORD_URL}
+              href={WAITLIST_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={btnOutlineOnDark}
             >
-              <DiscordMark />
-              Discord
+              {t.waitlistCta}
+              <ArrowOut />
             </a>
           </div>
         </div>
       </div>
 
-      <div className={`relative z-10 ${sectionInner} mt-16`}>
+      <div className={`relative z-10 ${sectionInner} mt-16 flex items-end justify-between gap-6`}>
         <button
           type="button"
           onClick={scrollToNextSection}
@@ -91,6 +82,7 @@ export function HeroSection() {
         >
           {t.scroll} ↓
         </button>
+        <p className="type-label text-carbon-muted">{t.aiCaption}</p>
       </div>
     </section>
   );

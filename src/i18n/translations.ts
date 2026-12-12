@@ -8,11 +8,13 @@ export type Locale = 'en' | 'ja';
 export const translations = {
   en: {
     hero: {
-      eyebrow: 'ROBOTS FOR HEAVY WORK',
+      eyebrow: 'OUR FOCUS — INDUSTRIAL WASTE SORTING',
       title: 'Leave the heavy work to robots.',
       subtitle:
-        'Orboh builds robots that take on the heaviest work on the site. Our focus today is sorting industrial waste. We have also put robots to work in construction and agriculture.',
-      primaryCta: 'Talk to us about your site',
+        'At waste processing facilities, waste is spread out on the floor and sorted by hand. Conveyor-based sorting robots cannot do this job. Orboh is developing robots that can.',
+      primaryCta: 'See what we are building',
+      waitlistCta: 'Join the waitlist',
+      aiCaption: 'Illustration (AI-generated)',
       scroll: 'Scroll',
       scrollAria: 'Scroll to next section',
     },
@@ -34,6 +36,7 @@ export const translations = {
       title: 'Sorting industrial waste,\nwith robots.',
       lead:
         'Sorting industrial waste still relies heavily on human hands. We keep the existing equipment as it is, and have robots take on the picking and sorting people do today.',
+      pageLink: 'See what we are building',
       hiringLink: 'We are hiring engineers for this robot',
     },
     fieldTrialPromo: {
@@ -75,8 +78,8 @@ export const translations = {
       ],
     },
     caseStudy: {
-      eyebrow: 'OTHER FIELDS — CONSTRUCTION AND AGRICULTURE',
-      title: 'Also at work in construction and agriculture.',
+      eyebrow: 'BEYOND WASTE — CONSTRUCTION AND AGRICULTURE',
+      title: 'Built for waste.\nAlso at work in construction and agriculture.',
       demos: [
         {
           number: '01',
@@ -472,11 +475,13 @@ export const translations = {
   },
   ja: {
     hero: {
-      eyebrow: 'ROBOTS FOR HEAVY WORK',
+      eyebrow: 'OUR FOCUS — INDUSTRIAL WASTE SORTING',
       title: '重労働は、ロボットに任せる。',
       subtitle:
-        'Orbohは、労働負荷の高い現場の仕事をロボットで助ける会社です。いま最も力を入れているのは、産業廃棄物の選別です。建設や農業の現場でも、ロボットを実際の作業で動かしてきました。',
-      primaryCta: '現場の作業を相談する',
+        '産業廃棄物の中間処理施設では、床に広げた廃棄物を人が手で選別しています。コンベアを前提にした選別ロボットは、この作業には入れません。Orbohは、この作業を担うロボットを開発しています。',
+      primaryCta: '開発の中身を見る',
+      waitlistCta: 'ウェイトリストに登録する',
+      aiCaption: 'イメージ（AI生成）',
       scroll: 'Scroll',
       scrollAria: '次のセクションへスクロール',
     },
@@ -498,6 +503,7 @@ export const translations = {
       title: '産業廃棄物の選別を、\nロボットで。',
       lead:
         '産業廃棄物の選別は、今も多くを人の手に頼っています。既存の設備はそのままに、人が担っている取り出し・仕分けをロボットが引き受けます。',
+      pageLink: '開発の中身を見る',
       hiringLink: 'このロボットを作るエンジニアを募集しています',
     },
     fieldTrialPromo: {
@@ -539,8 +545,8 @@ export const translations = {
       ],
     },
     caseStudy: {
-      eyebrow: 'OTHER FIELDS — CONSTRUCTION AND AGRICULTURE',
-      title: '建設・農業の現場でも。',
+      eyebrow: 'BEYOND WASTE — CONSTRUCTION AND AGRICULTURE',
+      title: '産廃で磨いたロボットは、\n建設・農業でも動く。',
       demos: [
         {
           number: '01',

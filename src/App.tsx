@@ -12,6 +12,7 @@ import { InsightsIndexPage } from '@/pages/InsightsIndexPage';
 import { ShenzhenRoboticsPage } from '@/pages/insights/ShenzhenRoboticsPage';
 import { OkraHarvestPage } from '@/pages/insights/OkraHarvestPage';
 import { FieldTrialPage } from '@/pages/FieldTrialPage';
+import { IndustrialWastePage } from '@/pages/IndustrialWastePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 /**
@@ -35,6 +36,7 @@ function LocaleRoutes({ locale }: { locale: Locale }) {
         )}
         <Route path="insights/okra-harvest" element={<OkraHarvestPage />} />
         <Route path="field-trial" element={<FieldTrialPage />} />
+        <Route path="industrial-waste" element={<IndustrialWastePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </LocaleProvider>

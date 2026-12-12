@@ -44,6 +44,14 @@ export function Footer() {
               <ul className="space-y-2.5">
                 <li>
                   <Link
+                    to={l('/industrial-waste')}
+                    className="text-carbon-muted hover:text-canvas transition-colors"
+                  >
+                    {locale === 'ja' ? '産廃選別ロボット' : 'Waste Sorting Robot'}
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to={l('/field-trial')}
                     className="text-carbon-muted hover:text-canvas transition-colors"
                   >
@@ -57,11 +65,6 @@ export function Footer() {
                   >
                     FleetSeek
                   </Link>
-                </li>
-                <li>
-                  <button type="button" className="text-carbon-muted hover:text-canvas transition-colors">
-                    RaaS
-                  </button>
                 </li>
               </ul>
             </div>

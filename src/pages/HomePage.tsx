@@ -1,12 +1,9 @@
 import { Layout } from '@/components/Layout';
 import { HeroSection } from '@/components/Hero';
-import { FieldTrialPromoSection, HowWeWorkSection } from '@/components/FDE';
-import { LaborBurdenSection, WasteFocusSection } from '@/components/Industry';
+import { WasteLabSection, WasteWaitlistSection, WasteWhySection } from '@/components/IndustrialWaste';
 import { WhatWeCanDoSection } from '@/components/CaseStudy';
 import { RaaSSection } from '@/components/RaaS';
-import { HumanoidHackPromoSection } from '@/components/HumanoidHackPromo';
 import { DemoVideoSection } from '@/components/DemoVideo';
-import { NotesSection } from '@/components/Notes';
 import { NewsSection } from '@/components/News';
 import { TeamSection } from '@/components/Team';
 import { CTASection } from '@/components/CTA';
@@ -17,6 +14,12 @@ import { useSeo } from '@/seo/useSeo';
 const LOOM_VIDEO_URL =
   'https://www.loom.com/embed/d99c9192aa50466f881a330a0813f732?autoplay=1&muted=true&hideEmbedTopBar=true&hide_owner=true&hide_share=true&hide_title=true';
 
+/**
+ * Built around industrial waste sorting (2026-12-12): the waste page's
+ * sections come straight after the hero; construction and agriculture follow
+ * as other sites the same robots work on. How We Work, the field trial promo,
+ * the hackathon promo and the dev log are off the home page.
+ */
 export function HomePage() {
   // No scroll reset here: the footer's "/#team" anchor has to keep working.
   useSeo('');
@@ -24,16 +27,13 @@ export function HomePage() {
   return (
     <Layout>
       <HeroSection />
-      <FieldTrialPromoSection />
-      <DemoVideoSection videoUrl={LOOM_VIDEO_URL} />
-      <LaborBurdenSection />
-      <WasteFocusSection />
+      <WasteWhySection />
+      <WasteLabSection />
+      <WasteWaitlistSection />
       <WhatWeCanDoSection />
-      <HowWeWorkSection />
+      <DemoVideoSection videoUrl={LOOM_VIDEO_URL} />
       <RaaSSection />
-      <NotesSection />
-      <NewsSection />
-      <HumanoidHackPromoSection />
+      <NewsSection compact />
       <TeamSection />
       <CTASection />
       <Footer />

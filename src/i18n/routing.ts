@@ -22,6 +22,7 @@ export const ROUTE_PATHS = [
   'insights/shenzhen-robotics',
   'insights/okra-harvest',
   'field-trial',
+  'industrial-waste',
 ] as const;
 
 export type RoutePath = (typeof ROUTE_PATHS)[number];
