@@ -1,7 +1,7 @@
 import { Layout } from '@/components/Layout';
 import { HeroSection } from '@/components/Hero';
 import { FieldTrialPromoSection, HowWeWorkSection } from '@/components/FDE';
-import { LaborBurdenSection, WasteFocusSection } from '@/components/Industry';
+import { LaborBurdenSection } from '@/components/Industry';
 import { WhatWeCanDoSection } from '@/components/CaseStudy';
 import { RaaSSection } from '@/components/RaaS';
 import { HumanoidHackPromoSection } from '@/components/HumanoidHackPromo';
@@ -24,12 +24,11 @@ export function HomePage() {
   return (
     <Layout>
       <HeroSection />
-      <FieldTrialPromoSection />
       <DemoVideoSection videoUrl={LOOM_VIDEO_URL} />
       <LaborBurdenSection />
-      <WasteFocusSection />
       <WhatWeCanDoSection />
       <HowWeWorkSection />
+      <FieldTrialPromoSection />
       <RaaSSection />
       <NotesSection />
       <NewsSection />
