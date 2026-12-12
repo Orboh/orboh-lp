@@ -66,11 +66,6 @@ export function Footer() {
                     FleetSeek
                   </Link>
                 </li>
-                <li>
-                  <button type="button" className="text-carbon-muted hover:text-canvas transition-colors">
-                    RaaS
-                  </button>
-                </li>
               </ul>
             </div>
             <div>
