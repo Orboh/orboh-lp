@@ -49,7 +49,7 @@ type Copy = {
 const COPY: Record<Locale, Copy> = {
   ja: {
     eyebrow: 'DEVELOPMENT — INDUSTRIAL WASTE SORTING',
-    title: '産業廃棄物の選別ロボットを\n開発しています。',
+    title: '産業廃棄物の\n選別ロボットを\n開発しています。',
     lead:
       '産業廃棄物の中間処理施設では、床に広げた廃棄物から、人が手で1つずつ取り出して仕分けています。コンベアを前提にした選別ロボットは、この作業には入れません。Orbohは、扱う物や足場が毎日変わる現場で、人の手に残ってきたこの作業をロボットに置き換えるために開発を進めています。',
     aiCaption: 'イメージ（AI生成）',
