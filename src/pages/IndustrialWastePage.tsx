@@ -5,43 +5,46 @@ import { CTASection } from '@/components/CTA';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations, type Locale } from '@/i18n/translations';
 import { useSeo } from '@/seo/useSeo';
-import { ArrowRight, SectionHeading, btnOutlineOnDark, sectionInner, sectionPad } from '@/components/ui';
+import {
+  ArrowOut,
+  ArrowRight,
+  SectionHeading,
+  btnOutlineOnDark,
+  btnSolid,
+  btnSolidOnDark,
+  sectionInner,
+  sectionPad,
+} from '@/components/ui';
 
 /**
- * What we are building for industrial waste sorting, in more depth than the
- * home page's WasteFocusSection.
+ * The industrial waste sorting robot, in more depth than the home page's
+ * WasteFocusSection.
  *
  * Public-copy rules (company-vault 06Marketing/orboh-lp-revamp-log.md and
  * product-marketing-context.md §11): no customer or facility names, no prices,
  * no autonomous success counts. Waste sites have not cleared photography, so
- * every image on this page is AI-generated and captioned as such.
+ * the hero is an AI-generated illustration, captioned as such; the only real
+ * footage is from our own lab.
  */
 
-const IMAGES = {
-  hero: '/industrial-waste-hero.webp',
-  grasp: '/industrial-waste-grasp.webp',
-  walk: '/industrial-waste-walk.webp',
-};
+const HERO_IMAGE = '/industrial-waste-grasp.webp';
+
+// OpenArm tidying mock construction waste on a desk, autonomously, in our lab (October 2026, portrait).
+const LAB_CLIP_SRC = '/openarm-desk-waste-2026-10.mp4';
+const LAB_CLIP_POSTER = '/openarm-desk-waste-poster.jpg';
+
+// Waitlist for the waste sorting robot (Tally).
+const WAITLIST_URL = 'https://tally.so/r/1WrJ1Q';
 
 type Copy = {
   eyebrow: string;
   title: string;
   lead: string;
   aiCaption: string;
+  waitlistButton: string;
   problem: { label: string; title: string; lead: string; reasons: { title: string; body: string }[] };
-  stack: {
-    label: string;
-    title: string;
-    lead: string;
-    columns: [string, string, string];
-    rows: { stage: string; does: string; uses: string }[];
-    safety: string;
-  };
-  progress: {
-    label: string;
-    title: string;
-    items: { when: string; title: string; body: string }[];
-  };
+  lab: { label: string; title: string; lead: string; caption: string; safety: string };
+  waitlist: { label: string; title: string; body: string; button: string };
   hiring: { title: string; body: string; button: string };
   backHome: string;
 };
@@ -49,10 +52,11 @@ type Copy = {
 const COPY: Record<Locale, Copy> = {
   ja: {
     eyebrow: 'DEVELOPMENT — INDUSTRIAL WASTE SORTING',
-    title: '産業廃棄物の\n選別ロボットを\n開発しています。',
+    title: '産業廃棄物を\n選別するロボット。',
     lead:
       '産業廃棄物の中間処理施設では、床に広げた廃棄物から、人が手で1つずつ取り出して仕分けています。コンベアを前提にした選別ロボットは、この作業には入れません。Orbohは、扱う物や足場が毎日変わる現場で、人の手に残ってきたこの作業をロボットに置き換えるために開発を進めています。',
     aiCaption: 'イメージ（AI生成）',
+    waitlistButton: 'ウェイトリストに登録する',
     problem: {
       label: 'WHY IT IS STILL MANUAL',
       title: 'なぜ、今も人の手で\n選別しているのか。',
@@ -66,42 +70,18 @@ const COPY: Record<Locale, Copy> = {
         { title: '粉塵と暑さ', body: '夏の選別作業は特に負担が大きく、人が集まりにくい仕事です。' },
       ],
     },
-    stack: {
-      label: 'WHAT WE ARE BUILDING',
-      title: '見分ける、掴む、歩く。\nそれ以外はルールと人が持つ。',
-      lead: '学習したモデルに任せるのは、見分ける・掴む・全身を動かすところだけです。次に何を取るか、失敗したときにどうするかは、人が書いたルールで決めます。',
-      columns: ['段階', 'やること', '使うもの'],
-      rows: [
-        { stage: '見分ける', does: '品目・位置・向きを判定し、掴んだ後にもう一度確かめる', uses: '物体検出・セグメンテーションのモデル' },
-        { stage: '選ぶ', does: '次に取る1個と置き場を決める。取れる物がなければ次の場所へ', uses: 'ルール（状態機械）' },
-        { stage: '掴む', does: '指定された1個に近づき、掴んで引き抜く', uses: '少ない手本で追加学習した VLA モデル' },
-        { stage: '全身を動かす', does: 'しゃがんで拾う。持ったまま歩く。敷鉄板の上を歩く', uses: '強化学習による全身制御' },
-        { stage: '移動する', does: '物のある場所まで行く。設置工事なしで既存の建屋に入る', uses: 'LiDAR による自己位置推定と経路計画' },
-        { stage: '失敗を見つける', does: '滑った・時間切れ・判定の食い違いを検知し、手放す・掴み直す・飛ばす', uses: 'ルール' },
-      ],
-      safety:
-        '非常停止はソフトを介さず、ハードウェアで止めます。例外のときは現場の人に知らせ、必要なときだけ人が遠隔で補助して、自律の作業に戻します。',
+    lab: {
+      label: 'IN OUR LAB',
+      title: '見て、掴んで、仕分ける。',
+      lead: '両腕ロボットが、机の上に広げた廃材を1つずつ見分けて掴み、置き場に移します。人は操作していません。',
+      caption: '社内ラボでの自律動作（実写）',
+      safety: '非常停止はソフトを介さず、ハードウェアで止めます。',
     },
-    progress: {
-      label: 'PROGRESS',
-      title: 'これまでの取り組み',
-      items: [
-        {
-          when: '2026年8月',
-          title: '中間処理施設でのあら選別',
-          body: '産業廃棄物の中間処理施設で、実物の混合廃棄物を対象に、ヒューマノイドを遠隔操作してあら選別を行いました。',
-        },
-        {
-          when: '2026年11月',
-          title: '処理施設での現場実証',
-          body: '産業廃棄物の処理施設で、両腕ロボットが廃材を人の操作なしに掴んで運ぶ実証を行いました。',
-        },
-        {
-          when: '開発中',
-          title: '専用の歩行機とアタッチメント',
-          body: '長尺物・重量物や、がれきの上での作業に向けて、専用の歩行ロボットと廃棄物用のアタッチメントを開発しています。',
-        },
-      ],
+    waitlist: {
+      label: 'WAITLIST',
+      title: '導入を検討している方は、\nウェイトリストへ。',
+      body: '産業廃棄物の選別ロボットの実証や導入の準備が整い次第、ご連絡します。',
+      button: 'ウェイトリストに登録する',
     },
     hiring: {
       title: 'このロボットを一緒に作るエンジニアを募集しています',
@@ -112,10 +92,11 @@ const COPY: Record<Locale, Copy> = {
   },
   en: {
     eyebrow: 'DEVELOPMENT — INDUSTRIAL WASTE SORTING',
-    title: 'We are building robots\nthat sort industrial waste.',
+    title: 'Robots that sort\nindustrial waste.',
     lead:
       'At industrial waste processing facilities, waste is spread out on the floor and people pick through it by hand, one item at a time. Sorting robots built around conveyors cannot do this job. Orboh is developing robots to take over this work, on sites where the items and the footing change every day.',
     aiCaption: 'Illustration (AI-generated)',
+    waitlistButton: 'Join the waitlist',
     problem: {
       label: 'WHY IT IS STILL MANUAL',
       title: 'Why waste is still\nsorted by hand.',
@@ -129,42 +110,18 @@ const COPY: Record<Locale, Copy> = {
         { title: 'Dust and heat', body: 'Sorting in summer is especially hard work, and it is hard to staff.' },
       ],
     },
-    stack: {
-      label: 'WHAT WE ARE BUILDING',
-      title: 'See, grasp, walk.\nRules and people handle the rest.',
-      lead: 'Learned models handle only seeing, grasping and moving the whole body. What to pick next and what to do when something fails are decided by rules people write.',
-      columns: ['Stage', 'What it does', 'What it uses'],
-      rows: [
-        { stage: 'See', does: 'Identifies item type, position and orientation, and checks again after the grasp', uses: 'Object detection and segmentation models' },
-        { stage: 'Choose', does: 'Picks the next item and where it goes; moves on when nothing is pickable', uses: 'Rules (a state machine)' },
-        { stage: 'Grasp', does: 'Reaches the chosen item, grasps it and pulls it free', uses: 'A VLA model fine-tuned from a small number of demonstrations' },
-        { stage: 'Move the body', does: 'Crouches to pick up, walks while carrying, walks on steel plates', uses: 'Whole-body control trained with reinforcement learning' },
-        { stage: 'Get there', does: 'Travels to where the items are, inside existing buildings with no installation work', uses: 'LiDAR localization and path planning' },
-        { stage: 'Catch failures', does: 'Detects slips, timeouts and mismatched checks; lets go, regrasps or skips', uses: 'Rules' },
-      ],
-      safety:
-        'Emergency stops act in hardware, not software. On an exception the robot alerts the people on site, and a person assists remotely only when needed before the robot resumes on its own.',
+    lab: {
+      label: 'IN OUR LAB',
+      title: 'See it, grasp it, sort it.',
+      lead: 'A dual-arm robot picks out scrap spread on a desk one piece at a time and moves each to its place. No one is operating it.',
+      caption: 'Autonomous run in our lab (real footage)',
+      safety: 'Emergency stops act in hardware, not software.',
     },
-    progress: {
-      label: 'PROGRESS',
-      title: 'What we have done so far',
-      items: [
-        {
-          when: 'August 2026',
-          title: 'Rough sorting at a processing facility',
-          body: 'At an industrial waste intermediate processing facility, we teleoperated a humanoid to rough-sort real mixed waste.',
-        },
-        {
-          when: 'November 2026',
-          title: 'On-site trial at a processing facility',
-          body: 'At an industrial waste processing facility, a dual-arm robot grasped and carried scrap without a human operating it.',
-        },
-        {
-          when: 'In development',
-          title: 'A dedicated walking machine and attachments',
-          body: 'For long and heavy items and for work on top of debris, we are developing a dedicated walking robot and attachments for waste.',
-        },
-      ],
+    waitlist: {
+      label: 'WAITLIST',
+      title: 'Considering it for your site?\nJoin the waitlist.',
+      body: 'We will contact you as soon as trials and deployments of the waste sorting robot open up.',
+      button: 'Join the waitlist',
     },
     hiring: {
       title: 'We are hiring engineers to build this robot',
@@ -174,17 +131,6 @@ const COPY: Record<Locale, Copy> = {
     backHome: 'Back to home',
   },
 };
-
-function Figure({ src, alt, caption, className = '' }: { src: string; alt: string; caption: string; className?: string }) {
-  return (
-    <figure className={`m-0 ${className}`}>
-      <div className="overflow-hidden bg-carbon" style={{ aspectRatio: '3 / 2' }}>
-        <img src={src} alt={alt} loading="lazy" className="w-full h-full object-cover" />
-      </div>
-      <figcaption className="type-label text-muted mt-3">{caption}</figcaption>
-    </figure>
-  );
-}
 
 export function IndustrialWastePage() {
   const { locale } = useLocale();
@@ -207,10 +153,14 @@ export function IndustrialWastePage() {
               {t.title}
             </h1>
             <p className="text-carbon-muted text-[19px] leading-[1.95] max-w-xl">{t.lead}</p>
+            <a href={WAITLIST_URL} target="_blank" rel="noopener noreferrer" className={`${btnSolidOnDark} mt-10`}>
+              {t.waitlistButton}
+              <ArrowOut />
+            </a>
           </div>
           <figure className="m-0">
             <div className="overflow-hidden bg-carbon" style={{ aspectRatio: '3 / 2' }}>
-              <img src={IMAGES.hero} alt="" className="w-full h-full object-cover" />
+              <img src={HERO_IMAGE} alt="" className="w-full h-full object-cover" />
             </div>
             <figcaption className="type-label text-carbon-muted mt-3">{t.aiCaption}</figcaption>
           </figure>
@@ -250,56 +200,44 @@ export function IndustrialWastePage() {
         </div>
       </section>
 
-      {/* What we are building */}
-      <section className={`${sectionPad} py-20 md:py-24 bg-surface border-y border-hairline`}>
-        <div className={sectionInner}>
-          <SectionHeading label={t.stack.label} title={t.stack.title} lead={t.stack.lead} />
-
-          <div className="mt-12 grid lg:grid-cols-[minmax(0,1fr)_380px] gap-12 items-start">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-t border-ink text-[15px]">
-                <thead>
-                  <tr className="border-b border-hairline">
-                    {t.stack.columns.map((c) => (
-                      <th key={c} className="type-label text-muted font-normal py-3 pr-4 align-bottom">{c}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {t.stack.rows.map((r) => (
-                    <tr key={r.stage} className="border-b border-hairline align-top">
-                      <th scope="row" className="py-4 pr-4 font-semibold text-ink whitespace-nowrap">{r.stage}</th>
-                      <td className="py-4 pr-4 leading-[1.8] text-ink">{r.does}</td>
-                      <td className="py-4 leading-[1.8] text-muted text-sm">{r.uses}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="mt-8 text-[15px] leading-[1.9] text-ink max-w-2xl">{t.stack.safety}</p>
-            </div>
-            <Figure src={IMAGES.grasp} alt="" caption={t.aiCaption} />
+      {/* Lab footage */}
+      <section className={`${sectionPad} py-20 md:py-24 bg-carbon text-canvas`}>
+        <div className={`${sectionInner} grid md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] gap-12 lg:gap-20 items-center`}>
+          <div>
+            <SectionHeading label={t.lab.label} title={t.lab.title} lead={t.lab.lead} tone="dark" />
+            <p className="mt-8 text-sm leading-[1.9] text-carbon-muted max-w-xl">{t.lab.safety}</p>
           </div>
+          <figure className="m-0 w-full max-w-[360px] mx-auto md:mx-0">
+            <div className="overflow-hidden bg-carbon" style={{ aspectRatio: '320 / 568' }}>
+              <video
+                src={LAB_CLIP_SRC}
+                poster={LAB_CLIP_POSTER}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <figcaption className="type-label text-carbon-muted mt-3">{t.lab.caption}</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* Progress */}
+      {/* Waitlist */}
       <section className={`${sectionPad} py-20 md:py-24 bg-canvas`}>
-        <div className={`${sectionInner} grid lg:grid-cols-[minmax(0,1fr)_380px] gap-12 items-start`}>
-          <div>
-            <SectionHeading label={t.progress.label} title={t.progress.title} />
-            <ol className="mt-10 border-t border-ink">
-              {t.progress.items.map((item) => (
-                <li key={item.when} className="grid sm:grid-cols-[160px_1fr] gap-2 sm:gap-8 border-b border-hairline py-6">
-                  <p className="type-label text-accent pt-1">{item.when}</p>
-                  <div>
-                    <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
-                    <p className="text-[15px] leading-[1.85] text-muted mt-2">{item.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <Figure src={IMAGES.walk} alt="" caption={t.aiCaption} className="lg:mt-24" />
+        <div className={sectionInner}>
+          <SectionHeading label={t.waitlist.label} title={t.waitlist.title} lead={t.waitlist.body} />
+          <a
+            href={WAITLIST_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${btnSolid} mt-10`}
+          >
+            {t.waitlist.button}
+            <ArrowOut />
+          </a>
         </div>
       </section>
 

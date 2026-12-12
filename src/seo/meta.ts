@@ -85,7 +85,7 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
       title: 'Robots for Industrial Waste Sorting — What We Are Building | Orboh',
       description:
         'Orboh is developing robots that sort industrial waste spread out on the floor, a job conveyor-based sorting robots cannot do. Why the work is still manual, how the robot sees, grasps and walks, and what we have done on site so far.',
-      ogImage: '/industrial-waste-hero.webp',
+      ogImage: '/industrial-waste-grasp.webp',
     },
     'field-trial': {
       title: 'Humanoid Field Trial Service — Put a Humanoid to Work on Your Site for Three Days | Orboh',
@@ -158,7 +158,7 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
       title: '産業廃棄物の選別ロボット開発 — 床に広げた廃棄物を、ロボットが取り出す | Orboh',
       description:
         'Orbohは、産業廃棄物の中間処理施設で人が手で行っている選別を担うロボットを開発しています。今も人の手に頼っている理由、見分ける・掴む・歩くの仕組み、これまでの現場での取り組みを紹介します。',
-      ogImage: '/industrial-waste-hero.webp',
+      ogImage: '/industrial-waste-grasp.webp',
     },
     'field-trial': {
       title: 'ヒューマノイド現場実証サービス — あなたの現場で3日動かす | Orboh',
