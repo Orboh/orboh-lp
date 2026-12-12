@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations } from '@/i18n/translations';
-import { ArrowRight, SectionHeading, sectionPad, sectionInner } from './ui';
+import { ArrowRight, SectionHeading, btnSolidOnDark, sectionPad, sectionInner } from './ui';
 
 export const LABOR_BURDEN_SECTION_ID = 'heavy-work';
 export const WASTE_FOCUS_SECTION_ID = 'industrial-waste';
@@ -45,7 +45,8 @@ export function LaborBurdenSection() {
 
 /**
  * Industrial waste is where the company is putting its weight. Kept to a
- * heading and a lead on purpose: no task breakdown and no progress timeline.
+ * heading and a lead on purpose: the task breakdown and progress live on
+ * /industrial-waste, which the button links to.
  */
 export function WasteFocusSection() {
   const { locale } = useLocale();
@@ -56,13 +57,19 @@ export function WasteFocusSection() {
     <section id={WASTE_FOCUS_SECTION_ID} className={`${sectionPad} py-20 md:py-24 bg-carbon text-canvas`}>
       <div className={sectionInner}>
         <SectionHeading label={t.eyebrow} title={t.title} lead={t.lead} tone="dark" />
-        <Link
-          to={l('/hiring')}
-          className="inline-flex items-center gap-2.5 mt-10 text-sm font-medium text-canvas hover:text-accent transition-colors"
-        >
-          {t.hiringLink}
-          <ArrowRight />
-        </Link>
+        <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+          <Link to={l('/industrial-waste')} className={btnSolidOnDark}>
+            {t.pageLink}
+            <ArrowRight />
+          </Link>
+          <Link
+            to={l('/hiring')}
+            className="inline-flex items-center gap-2.5 text-sm font-medium text-canvas hover:text-accent transition-colors"
+          >
+            {t.hiringLink}
+            <ArrowRight />
+          </Link>
+        </div>
       </div>
     </section>
   );

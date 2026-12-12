@@ -34,6 +34,7 @@ export const translations = {
       title: 'Sorting industrial waste,\nwith robots.',
       lead:
         'Sorting industrial waste still relies heavily on human hands. We keep the existing equipment as it is, and have robots take on the picking and sorting people do today.',
+      pageLink: 'See what we are building',
       hiringLink: 'We are hiring engineers for this robot',
     },
     fieldTrialPromo: {
@@ -498,6 +499,7 @@ export const translations = {
       title: '産業廃棄物の選別を、\nロボットで。',
       lead:
         '産業廃棄物の選別は、今も多くを人の手に頼っています。既存の設備はそのままに、人が担っている取り出し・仕分けをロボットが引き受けます。',
+      pageLink: '開発の中身を見る',
       hiringLink: 'このロボットを作るエンジニアを募集しています',
     },
     fieldTrialPromo: {
