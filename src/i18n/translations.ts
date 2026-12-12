@@ -9,7 +9,7 @@ export const translations = {
   en: {
     hero: {
       eyebrow: 'OUR FOCUS — INDUSTRIAL WASTE SORTING',
-      title: 'Robots that sort\nindustrial waste.',
+      title: 'Leave the heavy work to robots.',
       subtitle:
         'At waste processing facilities, waste is spread out on the floor and sorted by hand. Conveyor-based sorting robots cannot do this job. Orboh is developing robots that can.',
       primaryCta: 'See what we are building',
@@ -476,7 +476,7 @@ export const translations = {
   ja: {
     hero: {
       eyebrow: 'OUR FOCUS — INDUSTRIAL WASTE SORTING',
-      title: '産業廃棄物を\n選別するロボット。',
+      title: '重労働は、ロボットに任せる。',
       subtitle:
         '産業廃棄物の中間処理施設では、床に広げた廃棄物を人が手で選別しています。コンベアを前提にした選別ロボットは、この作業には入れません。Orbohは、この作業を担うロボットを開発しています。',
       primaryCta: '開発の中身を見る',
