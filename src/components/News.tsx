@@ -8,10 +8,41 @@ import { ArrowOut, ArrowRight, SectionHeading, sectionPad, sectionInner } from '
  * Company news as a plain dated list: date and tag on the left, the headline
  * and a line of context on the right, one hairline between rows.
  */
-export function NewsSection() {
+export function NewsSection({ compact = false }: { compact?: boolean }) {
   const { locale } = useLocale();
   const l = useLocaleHref();
   const t = translations[locale].news;
+
+  // Home page: the latest item only, as a single line with its date and tag.
+  if (compact) {
+    const item = NEWS_ITEMS[0];
+    if (!item) return null;
+    const row = (
+      <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6 py-5">
+        <span className="type-label text-muted shrink-0">{t.eyebrow}</span>
+        <span className="type-label text-muted shrink-0">{item.date}</span>
+        <span className="type-label text-accent shrink-0">{item.tag[locale]}</span>
+        <span className="text-[16px] text-ink group-hover:text-accent transition-colors min-w-0">
+          {item.title[locale]}
+        </span>
+        {(item.url || item.path) &&
+          (item.path ? <ArrowRight className="w-3.5 h-3.5 shrink-0 text-accent" /> : <ArrowOut />)}
+      </div>
+    );
+    return (
+      <section className={`${sectionPad} bg-canvas border-y border-hairline`}>
+        <div className={sectionInner}>
+          {item.path ? (
+            <Link to={l(item.path)} className="group block">{row}</Link>
+          ) : item.url ? (
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">{row}</a>
+          ) : (
+            row
+          )}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={`${sectionPad} py-20 md:py-24 bg-canvas`}>

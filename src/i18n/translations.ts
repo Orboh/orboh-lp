@@ -78,8 +78,8 @@ export const translations = {
       ],
     },
     caseStudy: {
-      eyebrow: 'OTHER FIELDS — CONSTRUCTION AND AGRICULTURE',
-      title: 'Also at work in construction and agriculture.',
+      eyebrow: 'BEYOND WASTE — CONSTRUCTION AND AGRICULTURE',
+      title: 'Built for waste.\nAlso at work in construction and agriculture.',
       demos: [
         {
           number: '01',
@@ -545,8 +545,8 @@ export const translations = {
       ],
     },
     caseStudy: {
-      eyebrow: 'OTHER FIELDS — CONSTRUCTION AND AGRICULTURE',
-      title: '建設・農業の現場でも。',
+      eyebrow: 'BEYOND WASTE — CONSTRUCTION AND AGRICULTURE',
+      title: '産廃で磨いたロボットは、\n建設・農業でも動く。',
       demos: [
         {
           number: '01',

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations } from '@/i18n/translations';
-import { DEMO_VIDEO_SECTION_ID } from './DemoVideo';
+import { WAITLIST_URL, WASTE_HERO_IMAGE, WASTE_WHY_SECTION_ID } from './IndustrialWaste';
 import {
   ArrowOut,
   ArrowRight,
@@ -11,11 +11,6 @@ import {
   sectionInner,
 } from './ui';
 
-// Waitlist for the waste sorting robot (Tally), shared with /industrial-waste.
-const WAITLIST_URL = 'https://tally.so/r/1WrJ1Q';
-
-// AI-generated: waste sites have not cleared photography, so the hero says so.
-const HERO_IMAGE = '/industrial-waste-grasp.webp';
 
 export const HERO_SECTION_ID = 'hero-section';
 
@@ -25,7 +20,7 @@ export function HeroSection() {
   const l = useLocaleHref();
 
   const scrollToNextSection = () => {
-    const next = document.getElementById(DEMO_VIDEO_SECTION_ID);
+    const next = document.getElementById(WASTE_WHY_SECTION_ID);
     next?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -37,7 +32,7 @@ export function HeroSection() {
       {/* Full-bleed, uncropped, no frame — the photograph is the only rich
           object in the band. */}
       <img
-        src={HERO_IMAGE}
+        src={WASTE_HERO_IMAGE}
         alt=""
         aria-hidden
         className="absolute inset-0 w-full h-full object-cover object-center"

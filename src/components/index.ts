@@ -1,7 +1,7 @@
 export { Layout } from './Layout';
 export { Header } from './Header/Header';
 export { HeroSection } from './Hero';
-export { HowWeWorkSection } from './FDE';
+export { FieldTrialPromoSection } from './FDE';
 export { LaborBurdenSection, WasteFocusSection } from './Industry';
 export { RaaSSection } from './RaaS';
 export { WhatWeCanDoSection } from './CaseStudy';
