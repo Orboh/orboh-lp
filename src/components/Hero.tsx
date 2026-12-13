@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations } from '@/i18n/translations';
 import { WAITLIST_URL, WASTE_WHY_SECTION_ID } from './IndustrialWaste';
-import heroRobotWebp from '@/assets/hero/openarm-site-cutout.webp';
+import heroRobotWebp from '@/assets/hero/openarm-site-scene.webp';
 import {
   ArrowOut,
   ArrowRight,
@@ -30,14 +30,14 @@ export function HeroSection() {
       id={HERO_SECTION_ID}
       className={`${sectionPad} min-h-[92vh] flex flex-col justify-end pt-32 pb-12 bg-carbon text-canvas relative overflow-hidden`}
     >
-      {/* The real robot, cut out of a photo taken at a waste processing
+      {/* The real robot and a waste pile, both cut out of photos taken at a waste processing
           site, standing on the flat carbon band. Behind the copy on small
           screens, beside it from lg up. */}
       <img
         src={heroRobotWebp}
         alt=""
         aria-hidden
-        className="absolute bottom-0 right-[-12%] h-[70%] w-auto opacity-35 sm:right-0 lg:right-[5%] lg:h-[86%] lg:opacity-100 pointer-events-none select-none"
+        className="absolute bottom-0 right-[-12%] h-[60%] w-auto opacity-35 sm:right-0 lg:h-[62%] lg:opacity-100 xl:right-[3%] xl:h-[84%] pointer-events-none select-none"
       />
 
       <div className={`relative z-10 ${sectionInner}`}>
@@ -81,7 +81,7 @@ export function HeroSection() {
         >
           {t.scroll} ↓
         </button>
-        <p className="type-label text-carbon-muted">{t.photoCaption}</p>
+        <p className="type-label text-carbon-muted lg:max-w-[18rem]">{t.photoCaption}</p>
       </div>
     </section>
   );
