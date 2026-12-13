@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations } from '@/i18n/translations';
-import { WAITLIST_URL, WASTE_HERO_IMAGE, WASTE_WHY_SECTION_ID } from './IndustrialWaste';
+import { WAITLIST_URL, WASTE_WHY_SECTION_ID } from './IndustrialWaste';
+import heroRobotWebp from '@/assets/hero/openarm-site-cutout.webp';
 import {
   ArrowOut,
   ArrowRight,
@@ -29,20 +30,18 @@ export function HeroSection() {
       id={HERO_SECTION_ID}
       className={`${sectionPad} min-h-[92vh] flex flex-col justify-end pt-32 pb-12 bg-carbon text-canvas relative overflow-hidden`}
     >
-      {/* Full-bleed, uncropped, no frame — the photograph is the only rich
-          object in the band. */}
+      {/* The real robot, cut out of a photo taken at a waste processing
+          site, standing on the flat carbon band. Behind the copy on small
+          screens, beside it from lg up. */}
       <img
-        src={WASTE_HERO_IMAGE}
+        src={heroRobotWebp}
         alt=""
         aria-hidden
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="absolute bottom-0 right-[-12%] h-[70%] w-auto opacity-35 sm:right-0 lg:right-[5%] lg:h-[86%] lg:opacity-100 pointer-events-none select-none"
       />
-      {/* Flat tint, not a gradient: both references build on hard colour
-          blocks and treat gradients as a break in the language. */}
-      <div className="absolute inset-0 bg-carbon/72" />
 
       <div className={`relative z-10 ${sectionInner}`}>
-        <div className="max-w-5xl">
+        <div className="max-w-5xl lg:max-w-[58%]">
           <div className="border-t border-canvas/25 pt-3.5">
             <p className="type-label text-carbon-muted">{t.eyebrow}</p>
           </div>
@@ -73,7 +72,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className={`relative z-10 ${sectionInner} mt-16 flex items-end justify-between gap-6`}>
+      <div className={`relative z-10 ${sectionInner} mt-16 flex flex-wrap items-end gap-x-10 gap-y-3`}>
         <button
           type="button"
           onClick={scrollToNextSection}
@@ -82,7 +81,7 @@ export function HeroSection() {
         >
           {t.scroll} ↓
         </button>
-        <p className="type-label text-carbon-muted">{t.aiCaption}</p>
+        <p className="type-label text-carbon-muted">{t.photoCaption}</p>
       </div>
     </section>
   );
