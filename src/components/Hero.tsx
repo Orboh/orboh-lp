@@ -36,7 +36,7 @@ export function HeroSection() {
         src={heroRobotWebp}
         alt=""
         aria-hidden
-        className="absolute inset-0 w-full h-full object-cover object-[70%_25%]"
+        className="absolute inset-0 w-full h-full object-cover object-[70%_30%]"
       />
       {/* Flat tint, not a gradient: both references build on hard colour
           blocks and treat gradients as a break in the language. */}
