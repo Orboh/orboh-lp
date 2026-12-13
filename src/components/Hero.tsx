@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations } from '@/i18n/translations';
 import { WAITLIST_URL, WASTE_WHY_SECTION_ID } from './IndustrialWaste';
-import heroRobotWebp from '@/assets/hero/openarm-site-gpt.webp';
+import heroImageWebp from '@/assets/hero/hero-waste-sorting-ai.webp';
 import {
   ArrowOut,
   ArrowRight,
@@ -30,10 +30,10 @@ export function HeroSection() {
       id={HERO_SECTION_ID}
       className={`${sectionPad} min-h-[92vh] flex flex-col justify-end pt-32 pb-12 bg-carbon text-canvas relative overflow-hidden`}
     >
-      {/* Full-bleed. Generated from a cutout of the real OpenArm and a photo
-          of the waste pile at the same processing site. */}
+      {/* Full-bleed AI-generated illustration of a dual-arm robot sorting a
+          waste pile; the caption says it is AI-generated. */}
       <img
-        src={heroRobotWebp}
+        src={heroImageWebp}
         alt=""
         aria-hidden
         className="absolute inset-0 w-full h-full object-cover object-[70%_30%]"
