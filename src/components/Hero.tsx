@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations } from '@/i18n/translations';
-import { WAITLIST_URL, WASTE_HERO_IMAGE, WASTE_WHY_SECTION_ID } from './IndustrialWaste';
+import { WAITLIST_URL, WASTE_WHY_SECTION_ID } from './IndustrialWaste';
+import heroImageWebp from '@/assets/hero/hero-waste-sorting-ai.webp';
 import {
   ArrowOut,
   ArrowRight,
@@ -29,20 +30,20 @@ export function HeroSection() {
       id={HERO_SECTION_ID}
       className={`${sectionPad} min-h-[92vh] flex flex-col justify-end pt-32 pb-12 bg-carbon text-canvas relative overflow-hidden`}
     >
-      {/* Full-bleed, uncropped, no frame — the photograph is the only rich
-          object in the band. */}
+      {/* Full-bleed AI-generated illustration of a dual-arm robot sorting a
+          waste pile; the caption says it is AI-generated. */}
       <img
-        src={WASTE_HERO_IMAGE}
+        src={heroImageWebp}
         alt=""
         aria-hidden
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="absolute inset-0 w-full h-full object-cover object-[70%_30%]"
       />
       {/* Flat tint, not a gradient: both references build on hard colour
           blocks and treat gradients as a break in the language. */}
       <div className="absolute inset-0 bg-carbon/72" />
 
       <div className={`relative z-10 ${sectionInner}`}>
-        <div className="max-w-5xl">
+        <div className="max-w-5xl lg:max-w-[58%]">
           <div className="border-t border-canvas/25 pt-3.5">
             <p className="type-label text-carbon-muted">{t.eyebrow}</p>
           </div>
@@ -73,7 +74,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className={`relative z-10 ${sectionInner} mt-16 flex items-end justify-between gap-6`}>
+      <div className={`relative z-10 ${sectionInner} mt-16 flex flex-wrap items-end gap-x-10 gap-y-3`}>
         <button
           type="button"
           onClick={scrollToNextSection}
@@ -82,7 +83,7 @@ export function HeroSection() {
         >
           {t.scroll} ↓
         </button>
-        <p className="type-label text-carbon-muted">{t.aiCaption}</p>
+        <p className="type-label text-carbon-muted lg:max-w-[18rem]">{t.photoCaption}</p>
       </div>
     </section>
   );
