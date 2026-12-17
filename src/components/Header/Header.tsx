@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { CONTACT_FORM_URL } from '@/contact';
 import { Link } from 'react-router-dom';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations, type Locale } from '@/i18n/translations';
@@ -12,7 +13,6 @@ const langLabels: Record<Locale, string> = {
 
 const FLEETSEEK_X_AUTH_URL = 'https://web-ebon-zeta-33.vercel.app/api/auth/x';
 const DISCORD_URL = 'https://discord.gg/QHbmfRush2';
-const CONTACT_FORM_URL = 'https://tally.so/r/2EzoQg';
 
 const navLink =
   'hidden xl:inline-flex items-center whitespace-nowrap px-2.5 py-2 text-muted hover:text-ink type-label transition-colors';

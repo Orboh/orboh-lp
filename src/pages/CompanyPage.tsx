@@ -3,8 +3,8 @@ import { Footer } from '@/components/Footer/Footer';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useSeo } from '@/seo/useSeo';
 import { ArrowOut, sectionInner, sectionPad } from '@/components/ui';
+import { CEO_LINKEDIN_URL, CONTACT_FORM_URL } from '@/contact';
 
-const CONTACT_FORM_URL = 'https://tally.so/r/2EzoQg';
 
 type Row = { label: string; value: readonly string[] };
 
@@ -22,6 +22,7 @@ const ROWS: Record<'ja' | 'en', readonly Row[]> = {
       value: ['宮嶋 壯太（CEO）', '上田 康太（CTO）', '内山 絢登（COO）'],
     },
     { label: '本店', value: ['福岡県北九州市戸畑区'] },
+    { label: '東京オフィス', value: ['東京都千代田区'] },
     {
       label: '北九州オフィス',
       value: ['福岡県北九州市戸畑区', '九州工業大学 インキュベーション施設「未来テラス」'],
@@ -45,6 +46,7 @@ const ROWS: Record<'ja' | 'en', readonly Row[]> = {
       value: ['Sota Miyajima (CEO)', 'Kota Ueda (CTO)', 'Kento Uchiyama (COO)'],
     },
     { label: 'Head office', value: ['Tobata-ku, Kitakyushu, Fukuoka, Japan'] },
+    { label: 'Tokyo office', value: ['Chiyoda-ku, Tokyo, Japan'] },
     {
       label: 'Kitakyushu office',
       value: [
@@ -99,7 +101,7 @@ export function CompanyPage() {
             ))}
             <div className="grid gap-2 py-6 border-b border-hairline md:grid-cols-[200px_1fr] md:gap-10">
               <dt className="type-label text-muted md:pt-1">{ja ? 'お問い合わせ' : 'Contact'}</dt>
-              <dd className="text-[17px] leading-[1.85]">
+              <dd className="text-[17px] leading-[1.85] flex flex-col items-start gap-1">
                 <a
                   href={CONTACT_FORM_URL}
                   target="_blank"
@@ -107,6 +109,15 @@ export function CompanyPage() {
                   className="inline-flex items-center gap-2 text-accent hover:text-ink transition-colors"
                 >
                   {ja ? 'お問い合わせフォーム' : 'Contact form'}
+                  <ArrowOut />
+                </a>
+                <a
+                  href={CEO_LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-accent hover:text-ink transition-colors"
+                >
+                  {ja ? '代表 宮嶋の LinkedIn（メッセージでも受け付けます）' : 'Message our CEO, Sota Miyajima, on LinkedIn'}
                   <ArrowOut />
                 </a>
               </dd>

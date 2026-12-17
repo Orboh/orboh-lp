@@ -69,7 +69,7 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
     company: {
       title: 'Company — Orboh, Inc.',
       description:
-        'Company profile of Orboh, Inc.: founded May 2026, headquartered in Kitakyushu, Fukuoka, with a Kitakyushu office at Mirai Terrace, the Kyushu Institute of Technology incubation facility.',
+        'Company profile of Orboh, Inc.: founded May 2026, headquartered in Kitakyushu, Fukuoka, with offices in Chiyoda, Tokyo and at Mirai Terrace, the Kyushu Institute of Technology incubation facility in Kitakyushu.',
     },
     insights: {
       title: 'Insights — Field notes on humanoid robotics | Orboh',
@@ -133,7 +133,7 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
     company: {
       title: '会社概要 | 株式会社Orboh（オルボー）',
       description:
-        '株式会社Orbohの会社概要。2026年5月設立、本店は福岡県北九州市戸畑区。北九州オフィスは九州工業大学のインキュベーション施設「未来テラス」にあります。',
+        '株式会社Orbohの会社概要。2026年5月設立、本店は福岡県北九州市戸畑区。東京オフィスは東京都千代田区、北九州オフィスは九州工業大学のインキュベーション施設「未来テラス」にあります。',
     },
     insights: {
       title: 'Insights — ヒューマノイド実装の現場レポート | Orboh',
