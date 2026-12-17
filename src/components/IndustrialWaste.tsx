@@ -30,6 +30,7 @@ export type WasteCopy = {
   title: string;
   lead: string;
   aiCaption: string;
+  heroImageAlt: string;
   waitlistButton: string;
   problem: { label: string; title: string; lead: string; reasons: { title: string; body: string }[] };
   lab: { label: string; title: string; lead: string; caption: string; safety: string };
@@ -43,8 +44,9 @@ export const WASTE_COPY: Record<Locale, WasteCopy> = {
     eyebrow: 'DEVELOPMENT — INDUSTRIAL WASTE SORTING',
     title: '産業廃棄物を\n選別するロボット。',
     lead:
-      '産業廃棄物の中間処理施設では、床に広げた廃棄物から、人が手で1つずつ取り出して仕分けています。コンベアを前提にした選別ロボットは、この作業には入れません。Orbohは、扱う物や足場が毎日変わる現場で、人の手に残ってきたこの作業をロボットに置き換えるために開発を進めています。',
+      '産業廃棄物の中間処理施設では、床に広げた廃棄物から、人が手で1つずつ取り出して仕分けています（手選別・土間選別）。コンベアを前提にした選別ロボットは、この作業には入れません。Orbohは、扱う物や足場が毎日変わる現場で、人の手に残ってきたこの作業をロボットに置き換えるために開発を進めています。',
     aiCaption: 'イメージ（AI生成）',
+    heroImageAlt: '産業廃棄物の選別施設で、台車に載った2本のロボットアームが床の廃棄物の山のそばで長尺物を掴んでいるイメージ',
     waitlistButton: 'ウェイトリストに登録する',
     problem: {
       label: 'WHY IT IS STILL MANUAL',
@@ -85,6 +87,7 @@ export const WASTE_COPY: Record<Locale, WasteCopy> = {
     lead:
       'At industrial waste processing facilities, waste is spread out on the floor and people pick through it by hand, one item at a time. Sorting robots built around conveyors cannot do this job. Orboh is developing robots to take over this work, on sites where the items and the footing change every day.',
     aiCaption: 'Illustration (AI-generated)',
+    heroImageAlt: 'Illustration: two robot arms on a wheeled base gripping a long piece of scrap next to a pile of industrial waste on a sorting floor',
     waitlistButton: 'Join the waitlist',
     problem: {
       label: 'WHY IT IS STILL MANUAL',
