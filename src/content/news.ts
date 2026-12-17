@@ -23,6 +23,36 @@ export type NewsItem = {
 /** Hand-curated, newest first. Static so the prerenderer bakes it into the HTML. */
 export const NEWS_ITEMS: readonly NewsItem[] = [
   {
+    key: 'preseed-funding-2026-12-press-release',
+    date: '2026-12-17',
+    tag: { ja: 'プレスリリース', en: 'Press release' },
+    title: {
+      ja: 'インキュベイトファンドから6,000万円の資金調達を実施しました',
+      en: 'We have raised JPY 60 million from Incubate Fund',
+    },
+    body: {
+      ja: 'プレシードラウンドにおいて、インキュベイトファンド株式会社が運営するファンドから6,000万円の資金調達を実施しました。本調達により、産業廃棄物の手選別工程を担うロボットの開発・現場実証と、エンジニア採用を加速します。',
+      en: 'In our pre-seed round, we have raised JPY 60 million from a fund managed by Incubate Fund. With this funding we will speed up the development and field trials of robots that take over the hand-sorting of industrial waste, and the hiring of engineers.',
+    },
+    url: 'https://prtimes.jp/main/html/rd/p/000000004.000187244.html',
+    linkLabel: { ja: 'プレスリリースを見る', en: 'Read the press release' },
+  },
+  {
+    key: 'preseed-funding-2026-12-nikkei',
+    date: '2026-12-17',
+    tag: { ja: 'メディア掲載', en: 'Media' },
+    title: {
+      ja: '日本経済新聞に資金調達の記事が掲載されました',
+      en: 'Nikkei covered our funding',
+    },
+    body: {
+      ja: '日本経済新聞の電子版に「産業廃棄物処理場向けロボットのOrboh、6000万円調達」が掲載されました。',
+      en: 'The Nikkei ran an article on our JPY 60 million round, "産業廃棄物処理場向けロボットのOrboh、6000万円調達" (in Japanese).',
+    },
+    url: 'https://www.nikkei.com/article/DGXZQOUC159MJ0V11C26A2000000/',
+    linkLabel: { ja: '記事を読む', en: 'Read the article' },
+  },
+  {
     key: 'nextech-week-2026-autumn-booth',
     date: '2026-11-13',
     tag: { ja: 'イベント', en: 'Event' },
