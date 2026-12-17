@@ -13,7 +13,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const distDir = join(root, 'dist');
 const ssrEntry = join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, prerenderTargets, SITE_URL, DEFAULT_OG_IMAGE } = await import(
+const { render, prerenderTargets, SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_SIZE } = await import(
   pathToFileURL(ssrEntry).href
 );
 
@@ -40,6 +40,7 @@ function buildHead(target) {
   const { meta, url, alternates } = target;
   const canonical = `${SITE_URL}${url}`;
   const image = `${SITE_URL}${meta.ogImage ?? DEFAULT_OG_IMAGE}`;
+  const imageSize = meta.ogImageSize ?? DEFAULT_OG_IMAGE_SIZE;
   const type = meta.article ? 'article' : 'website';
 
   const hreflang = alternates.map(
@@ -58,6 +59,9 @@ function buildHead(target) {
     `    <meta property="og:title" content="${attr(meta.title)}" />`,
     `    <meta property="og:description" content="${attr(meta.description)}" />`,
     `    <meta property="og:image" content="${attr(image)}" />`,
+    `    <meta property="og:image:width" content="${imageSize.width}" />`,
+    `    <meta property="og:image:height" content="${imageSize.height}" />`,
+    `    <meta property="og:image:alt" content="${attr(meta.title)}" />`,
     `    <meta property="og:locale" content="${target.locale === 'ja' ? 'ja_JP' : 'en_US'}" />`,
     `    <meta property="og:site_name" content="${target.locale === 'ja' ? '株式会社Orboh' : 'Orboh, Inc.'}" />`,
     `    <meta name="twitter:card" content="${attr(meta.twitterCard ?? 'summary_large_image')}" />`,
@@ -65,6 +69,7 @@ function buildHead(target) {
     `    <meta name="twitter:title" content="${attr(meta.title)}" />`,
     `    <meta name="twitter:description" content="${attr(meta.description)}" />`,
     `    <meta name="twitter:image" content="${attr(image)}" />`,
+    `    <meta name="twitter:image:alt" content="${attr(meta.title)}" />`,
     jsonLd(target),
     '    <!-- SEO:end -->',
   ]
@@ -125,7 +130,9 @@ const notFoundHtml = template
 await writeFile(join(distDir, '404.html'), notFoundHtml, 'utf8');
 console.log('prerendered 404.html');
 
-const lastmod = new Date().toISOString().slice(0, 10);
+// lastmod only where we know when the content last changed (articles carry
+// dateModified). A build date on every URL says nothing and teaches Google to
+// ignore the field.
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
@@ -139,7 +146,9 @@ const sitemap = [
             `\n    <xhtml:link rel="alternate" hreflang="${attr(a.hrefLang)}" href="${attr(a.url)}" />`
         )
         .join('');
-      return `  <url>\n    <loc>${attr(`${SITE_URL}${target.url}`)}</loc>\n    <lastmod>${lastmod}</lastmod>${alt}\n  </url>`;
+      const lastmod = target.meta.article?.dateModified;
+      const lastmodTag = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
+      return `  <url>\n    <loc>${attr(`${SITE_URL}${target.url}`)}</loc>${lastmodTag}${alt}\n  </url>`;
     }),
   '</urlset>',
   '',

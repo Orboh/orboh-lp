@@ -5,13 +5,18 @@ import { href, routeExists, LOCALES } from '@/i18n/routing';
 // canonical/hreflang/sitemap at the apex would send every signal through a
 // redirect.
 export const SITE_URL = 'https://www.orboh.com';
-export const DEFAULT_OG_IMAGE = '/og-image-teleop.webp';
+// JPEG rather than WebP: some link-preview crawlers (LINE, older Facebook and
+// LinkedIn scrapers) do not render WebP.
+export const DEFAULT_OG_IMAGE = '/og-image-teleop.jpg';
+export const DEFAULT_OG_IMAGE_SIZE = { width: 1200, height: 630 };
 
 export type PageMeta = {
   title: string;
   description: string;
-  /** Absolute path under the site root, e.g. '/og-image-teleop.webp' */
+  /** Absolute path under the site root, e.g. '/og-image-teleop.jpg' */
   ogImage?: string;
+  /** Pixel size of ogImage; defaults to DEFAULT_OG_IMAGE_SIZE (1200x630) */
+  ogImageSize?: { width: number; height: number };
   /** 'summary' shows the image as a small square thumbnail, e.g. a logo; defaults to 'summary_large_image' */
   twitterCard?: 'summary' | 'summary_large_image';
   /** Keep the page reachable but out of the index — used for pages with no content yet */
@@ -54,9 +59,11 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
         'Humanoid Hack Tokyo 3, December 19–20, 2026 at GMO Humanoid Lab, Shibuya: the logistics theme, how to apply as a team, the two-day schedule, submissions and rules.',
     },
     hiring: {
-      title: 'All open roles at Orboh, Inc.',
-      description: 'All open roles at Orboh, Inc.',
+      title: 'Careers — Open roles at Orboh, Inc.',
+      description:
+        'Open roles at Orboh, Inc.: engineers who build robots for heavy work, starting with industrial waste sorting, plus part-time roles in Tokyo. Full postings and the application form are on our careers page.',
       ogImage: '/og-image-hiring.png',
+      ogImageSize: { width: 1024, height: 1024 },
       twitterCard: 'summary',
     },
     company: {
@@ -85,7 +92,7 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
       title: 'Robots for Industrial Waste Sorting — What We Are Building | Orboh',
       description:
         'Orboh is developing robots that sort industrial waste spread out on the floor, a job conveyor-based sorting robots cannot do. Why the work is still manual, how the robot sees, grasps and walks, and what we have done on site so far.',
-      ogImage: '/industrial-waste-grasp.webp',
+      ogImage: '/og-image-industrial-waste.jpg',
     },
     'field-trial': {
       title: 'Humanoid Field Trial Service — Put a Humanoid to Work on Your Site for Three Days | Orboh',
@@ -97,7 +104,7 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
   },
   ja: {
     '': {
-      title: 'Orboh（オーボー）| 重労働の現場をロボットで — 産業廃棄物の選別から',
+      title: 'Orboh（オルボー）| 重労働の現場をロボットで — 産業廃棄物の選別から',
       description: JA_HOME_DESCRIPTION,
     },
     fleetseek: {
@@ -116,13 +123,15 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
         'Humanoid Hack Tokyo 3（2026年12月19日・20日、GMO ヒューマノイド・ラボ）のテーマ・チームでの応募方法・2日間のスケジュール・成果物の提出・ルールをまとめています。',
     },
     hiring: {
-      title: '株式会社Orboh の全ての求人一覧',
-      description: '株式会社Orboh の全ての求人一覧です。',
+      title: '採用情報 — 株式会社Orboh（オルボー）の求人一覧',
+      description:
+        '株式会社Orboh（オルボー）の採用情報。産業廃棄物の選別をはじめ、重労働の現場で働くロボットを作るエンジニアと、東京のアルバイトを募集しています。募集要項と応募フォームは採用ページにあります。',
       ogImage: '/og-image-hiring.png',
+      ogImageSize: { width: 1024, height: 1024 },
       twitterCard: 'summary',
     },
     company: {
-      title: '会社概要 | 株式会社Orboh（オーボー）',
+      title: '会社概要 | 株式会社Orboh（オルボー）',
       description:
         '株式会社Orbohの会社概要。2026年5月設立、本店は福岡県北九州市戸畑区。北九州オフィスは九州工業大学のインキュベーション施設「未来テラス」にあります。',
     },
@@ -155,10 +164,10 @@ export const PAGE_META: Record<Locale, Record<string, PageMeta>> = {
       },
     },
     'industrial-waste': {
-      title: '産業廃棄物の選別ロボット開発 — 床に広げた廃棄物を、ロボットが取り出す | Orboh',
+      title: '産業廃棄物の選別ロボット — 産廃の手選別・土間選別をロボットで | Orboh',
       description:
-        'Orbohは、産業廃棄物の中間処理施設で人が手で行っている選別を担うロボットを開発しています。今も人の手に頼っている理由、見分ける・掴む・歩くの仕組み、これまでの現場での取り組みを紹介します。',
-      ogImage: '/industrial-waste-grasp.webp',
+        'Orbohは、産業廃棄物の中間処理施設で人が手で行っている選別（手選別・土間選別）を担うロボットを開発しています。コンベア式の選別ロボットが入れない床の上の作業が、なぜ今も人の手に頼っているのか、見分ける・掴む・歩くの仕組み、これまでの現場での取り組みを紹介します。',
+      ogImage: '/og-image-industrial-waste.jpg',
     },
     'field-trial': {
       title: 'ヒューマノイド現場実証サービス — あなたの現場で3日動かす | Orboh',

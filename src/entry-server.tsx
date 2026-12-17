@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { AppRoutes } from './App';
 import { allRoutes } from './i18n/routing';
-import { getAlternates, getMeta, SITE_URL, DEFAULT_OG_IMAGE } from './seo/meta';
+import { getAlternates, getMeta, SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_SIZE } from './seo/meta';
 import { getStructuredData } from './seo/structuredData';
 
 /** Render one URL to a static HTML string. Called once per route at build time. */
@@ -29,4 +29,4 @@ export function prerenderTargets() {
   }));
 }
 
-export { SITE_URL, DEFAULT_OG_IMAGE };
+export { SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_SIZE };

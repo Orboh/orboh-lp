@@ -14,7 +14,7 @@ type Row = { label: string; value: readonly string[] };
  */
 const ROWS: Record<'ja' | 'en', readonly Row[]> = {
   ja: [
-    { label: '社名', value: ['株式会社Orboh（英文表記 Orboh, Inc.）'] },
+    { label: '社名', value: ['株式会社Orboh（オルボー）', '英文表記 Orboh, Inc.'] },
     { label: '設立', value: ['2026年5月1日'] },
     { label: '代表者', value: ['代表取締役 宮嶋 壯太'] },
     {
@@ -37,7 +37,7 @@ const ROWS: Record<'ja' | 'en', readonly Row[]> = {
     },
   ],
   en: [
-    { label: 'Company name', value: ['Orboh, Inc. (株式会社Orboh)'] },
+    { label: 'Company name', value: ['Orboh, Inc. (株式会社Orboh, read “Orubō” / オルボー in Japanese)'] },
     { label: 'Founded', value: ['May 1, 2026'] },
     { label: 'Representative', value: ['Sota Miyajima, CEO and Representative Director'] },
     {

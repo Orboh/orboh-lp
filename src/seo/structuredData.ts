@@ -13,7 +13,8 @@ import { getMeta, SITE_URL, DEFAULT_OG_IMAGE } from './meta';
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 const SERIES_ID = `${SITE_URL}/#humanoid-hack`;
-const LOGO = `${SITE_URL}/favicon.svg`;
+// Google wants a raster logo (it does not index SVG for the logo slot).
+const LOGO = `${SITE_URL}/orboh-logo.png`;
 const OG_IMAGE = `${SITE_URL}${DEFAULT_OG_IMAGE}`;
 
 /** Same set the footer links to. */
@@ -110,7 +111,13 @@ function organization(locale: Locale): Json {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: 'Orboh',
-    alternateName: locale === 'ja' ? 'オーボー' : 'Orboh, Inc.',
+    // The Japanese reading is オルボー (decided 2026-12-17, vault
+    // 06Marketing/brand-name-reading.md). Listed in both locales so a search
+    // for the reading resolves to this organization.
+    alternateName:
+      locale === 'ja'
+        ? ['オルボー', '株式会社Orboh', 'Orboh, Inc.']
+        : ['Orboh, Inc.', 'オルボー', '株式会社Orboh'],
     url: SITE_URL,
     logo: LOGO,
     image: OG_IMAGE,
@@ -213,6 +220,9 @@ const CRUMBS: Record<Locale, Record<string, string>> = {
     company: 'Company',
     insights: 'Insights',
     'insights/shenzhen-robotics': 'Robotics in Shenzhen',
+    'insights/okra-harvest': 'Okra harvest PoC',
+    'industrial-waste': 'Industrial waste sorting',
+    'field-trial': 'Field trial',
   },
   ja: {
     '': 'ホーム',
@@ -223,6 +233,9 @@ const CRUMBS: Record<Locale, Record<string, string>> = {
     company: '会社概要',
     insights: 'Insights',
     'insights/shenzhen-robotics': '深圳のロボット産業',
+    'insights/okra-harvest': 'オクラ収穫PoC',
+    'industrial-waste': '産業廃棄物の選別ロボット',
+    'field-trial': '現場実証サービス',
   },
 };
 
@@ -252,7 +265,7 @@ function article(path: string, locale: Locale): Json | null {
     dateModified: meta.article.dateModified,
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
-    image: [OG_IMAGE],
+    image: [`${SITE_URL}${meta.ogImage ?? DEFAULT_OG_IMAGE}`],
     mainEntityOfPage: `${SITE_URL}${href(path, locale)}`,
     inLanguage: locale,
   };

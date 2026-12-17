@@ -43,7 +43,7 @@ export function IndustrialWastePage() {
           </div>
           <figure className="m-0">
             <div className="overflow-hidden bg-carbon" style={{ aspectRatio: '3 / 2' }}>
-              <img src={WASTE_HERO_IMAGE} alt="" className="w-full h-full object-cover" />
+              <img src={WASTE_HERO_IMAGE} alt={t.heroImageAlt} className="w-full h-full object-cover" />
             </div>
             <figcaption className="type-label text-carbon-muted mt-3">{t.aiCaption}</figcaption>
           </figure>

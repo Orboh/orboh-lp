@@ -2,7 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- SEO:start — everything up to SEO:end is replaced per route by scripts/prerender.mjs -->
     <title>Orboh – Robots for Heavy Work, Starting with Industrial Waste</title>
@@ -14,20 +16,20 @@
     <meta property="og:url" content="https://www.orboh.com/" />
     <meta property="og:title" content="Orboh – Robots for Heavy Work, Starting with Industrial Waste" />
     <meta property="og:description" content="Orboh replaces the heavy work left to human hands on sites where the materials and footing change every day. Our focus is sorting industrial waste; we have also put robots to work in construction and agriculture." />
-    <meta property="og:image" content="https://www.orboh.com/og-image-teleop.webp" />
+    <meta property="og:image" content="https://www.orboh.com/og-image-teleop.jpg" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.orboh.com/" />
     <meta name="twitter:title" content="Orboh – Robots for Heavy Work, Starting with Industrial Waste" />
     <meta name="twitter:description" content="Orboh replaces the heavy work left to human hands on sites where the materials and footing change every day. Our focus is sorting industrial waste; we have also put robots to work in construction and agriculture." />
-    <meta name="twitter:image" content="https://www.orboh.com/og-image-teleop.webp" />
+    <meta name="twitter:image" content="https://www.orboh.com/og-image-teleop.jpg" />
     <!-- SEO:end -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <!-- One stylesheet request for both families instead of two render-blocking ones -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
