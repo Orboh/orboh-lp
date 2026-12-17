@@ -8,9 +8,9 @@ import {
   btnSolidOnAccent,
   btnOutlineOnDark,
 } from './ui';
+import { CEO_LINKEDIN_URL, CONTACT_FORM_URL } from '@/contact';
 
 const DISCORD_URL = 'https://discord.gg/QHbmfRush2';
-const CONTACT_FORM_URL = 'https://tally.so/r/2EzoQg';
 
 /**
  * The single accent block in the system. Both references reserve one
@@ -43,6 +43,15 @@ export function CTASection() {
               <ArrowRight />
             </a>
             <a
+              href={CEO_LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={btnOutlineOnDark}
+            >
+              {contact.linkedinButton}
+              <ArrowRight />
+            </a>
+            <a
               href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -53,7 +62,8 @@ export function CTASection() {
             </a>
           </div>
 
-          <p className="text-canvas text-xs mt-8">{contact.noSolicitation}</p>
+          <p className="text-canvas text-sm mt-6">{contact.linkedinNote}</p>
+          <p className="text-canvas text-xs mt-4">{contact.noSolicitation}</p>
         </div>
       </div>
     </section>

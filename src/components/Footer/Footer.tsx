@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import { useLocale, useLocaleHref } from '@/contexts/LocaleContext';
 import { translations } from '@/i18n/translations';
 import { DiscordMark, sectionPad, sectionInner } from '@/components/ui';
+import { CEO_LINKEDIN_URL, CONTACT_FORM_URL } from '@/contact';
 import orbohLogo from '@/assets/orboh-logo.png';
 
 const DISCORD_URL = 'https://discord.gg/QHbmfRush2';
-const CONTACT_FORM_URL = 'https://tally.so/r/2EzoQg';
 
 const SOCIAL_URLS: Record<string, string> = {
   X: 'https://x.com/kotaueda999',
@@ -121,6 +121,16 @@ export function Footer() {
                     className="text-carbon-muted hover:text-canvas transition-colors"
                   >
                     {contact.footerLink}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={CEO_LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-carbon-muted hover:text-canvas transition-colors"
+                  >
+                    {contact.footerLinkedin}
                   </a>
                 </li>
               </ul>
